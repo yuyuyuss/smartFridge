@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - SmartFridge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .register-card {
+            background: white;
+            border-radius: 6px;
+            box-shadow: none;
+            border: 1px solid #e0e0e0;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+        .register-card h2 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        .form-control:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        .btn-register {
+            background: #3498db;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 4px;
+        }
+        .btn-register:hover {
+            background: #2980b9;
+            color: white;
+        }
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-card">
+        <div class="text-center">
+            <div class="logo">&#129368;</div>
+            <h2>用户注册</h2>
+            <p class="text-muted mb-4">创建您的 SmartFridge 账号</p>
+        </div>
+
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}">
+        </div>
+
+        <form th:action="@{/register}" method="post">
+            <div class="mb-3">
+                <label for="username" class="form-label">用户名</label>
+                <input type="text" class="form-control" id="username" name="username"
+                       required autofocus placeholder="请输入用户名">
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">密码</label>
+                <input type="password" class="form-control" id="password" name="password"
+                       required minlength="6" placeholder="密码至少6位">
+            </div>
+            <div class="mb-4">
+                <label for="confirmPassword" class="form-label">确认密码</label>
+                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                       required placeholder="请再次输入密码">
+            </div>
+            <button type="submit" class="btn btn-primary btn-register">注 册</button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="text-muted">已有账号？ <a href="/login" style="color: #3498db;">立即登录</a></p>
+        </div>
+    </div>
+</body>
+</html>
